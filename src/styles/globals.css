@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+:root {
+  --bg-ivory: #F4F1EA;
+  --surface-white: #FFFFFF;
+  --accent-red: #EB0029;
+  --accent-orange: #FC791A;
+  --text-primary: #5C6574;
+  --text-dark: #010F1C;
+  --text-secondary: #666666;
+  --border-warm: #FFFAF5;
+  --soft-accent: #FFE7DC;
+  --shadow-card: 0 4px 25px rgba(0, 0, 0, 0.06);
+  --shadow-elevated: 0 12px 38px rgba(1, 15, 28, 0.06);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-ivory);
+    color: var(--text-primary);
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-ivory);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Epilogue', sans-serif;
+    color: var(--text-dark);
+  }
+}
+
+.hero-headline {
+  font-family: 'Epilogue', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.625rem, 5.2vw, 5.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--text-dark);
+}
+
+.section-heading {
+  font-family: 'Epilogue', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 3.6vw, 3.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--text-dark);
+}
+
+.shadow-warm-card {
+  box-shadow: var(--shadow-card);
+}
+
+.shadow-warm-elevated {
+  box-shadow: var(--shadow-elevated);
+}
+
+/* Hide scrollbars on horizontal category strip while keeping swipe */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Print styles for A4 Portrait QR Poster */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body {
+    background: #FFFFFF !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-poster {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    page-break-inside: avoid;
+  }
+}
